@@ -428,7 +428,8 @@ a.pill:hover {
   ⚠ 편집기(admin-src/editor.css)도 같은 모양이라 한쪽만 고치면 갈라집니다.
 */
 .prose blockquote {
-  margin: 0;
+  /* 표·목록과 같은 위아래 여백 — 다음 문단이 판에 붙어 있었습니다 (2026-12-08) */
+  margin: 0.9em 0;
   padding: 1em 1.25em;
   border-left: 3px solid var(--quote-bar);
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
@@ -465,7 +466,7 @@ a.pill:hover {
   `!important` 로 박아서 색을 맞출 수가 없습니다.
 */
 .prose figure.code {
-  margin: 0;
+  margin: 0.9em 0;
 }
 
 .prose .code-head {
