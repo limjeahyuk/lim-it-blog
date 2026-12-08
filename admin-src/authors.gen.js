@@ -23,7 +23,7 @@ export const AUTHOR_LIST = [
   {
     "id": "student",
     "name": "학생",
-    "bio": "임재혁, 코딩 및 AI 관련 공부를 진행 하는 중이에요! 🔥",
+    "bio": "임재혁, 코딩 및 AI 관련 공부를 진행 하는 중이에요!",
     "color": "blue",
     "initial": "S",
     "count": 122
