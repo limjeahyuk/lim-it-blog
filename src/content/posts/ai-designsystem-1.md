@@ -1,7 +1,7 @@
 ---
 author: developer
 title: AI 가 쓰기 좋은 디자인 시스템 part.2
-slug: ai-designsystem
+slug: ai-designsystem-1
 description: Claude 프로젝트에서 쓰기 좋은 디자인 시스템을 만들어보자
 pubDate: 2026-09-16
 draft: false
