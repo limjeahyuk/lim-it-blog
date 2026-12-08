@@ -48,6 +48,7 @@ const stats = [
   ...project.stats,
   ...(posts[0] ? [{ value: dot(posts[0].data.pubDate), label: '최근 업데이트' }] : []),
 ]
+const shot = posts.map(coverOf).find((c) => c.kind !== 'none') ?? { kind: 'none' as const }
 ---
 
 <ProjectPage
@@ -71,15 +72,14 @@ const stats = [
       <ProjectLinks project={project} about />
     </div>
 
-    <div class="shot">
-      <Cover
-        cover={posts[0] ? coverOf(posts[0]) : { kind: 'none' }}
-        alt=""
-        ratio="16 / 10"
-        sizes="(min-width: 900px) 1280px, 100vw"
-        tint={project.color}
-      />
-    </div>
+    {/* ⚠ 사진이 한 장도 없으면 띠를 아예 안 깝니다 — 빈 색 판이 화면 하나를 먹었습니다 (2026-12-08) */}
+    {
+      shot.kind !== 'none' && (
+        <div class="shot">
+          <Cover cover={shot} alt="" ratio="16 / 10" sizes="(min-width: 900px) 1280px, 100vw" tint={project.color} />
+        </div>
+      )
+    }
   </header>
 
   <dl class="stats" style={`--cells:${stats.length}`}>
@@ -150,7 +150,7 @@ const stats = [
     gap: 0.625rem;
     margin: 0;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 
@@ -203,7 +203,7 @@ const stats = [
 
   .cell dt {
     font-size: 1.0625rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.4;
   }
@@ -232,7 +232,7 @@ const stats = [
   .sec h2 {
     margin: 0;
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.01em;
   }
 

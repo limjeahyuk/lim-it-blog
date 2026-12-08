@@ -434,6 +434,7 @@
 /* 표가 지면보다 넓어지면 표만 옆으로 흐릅니다 (블로그의 `.table-wrap` 자리) */
 .lim-md-editor .ProseMirror .tableWrapper {
   overflow-x: auto;
+  margin-block: 0.9em;
 }
 
 .lim-md-editor .ProseMirror :where(th, td) {

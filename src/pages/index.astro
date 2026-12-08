@@ -228,7 +228,7 @@ const who = (id?: string) => (id ? getAuthor(id) : undefined)
   .hero h1 {
     margin: 0.5rem 0 0;
     font-size: 1.375rem;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.35;
     letter-spacing: -0.02em;
     /* 사진 위라 테마와 상관없이 흰 글자입니다 */
@@ -296,7 +296,7 @@ const who = (id?: string) => (id ? getAuthor(id) : undefined)
   .sec-head h2 {
     margin: 0;
     font-size: 1.0625rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.01em;
   }
 
@@ -377,10 +377,12 @@ const who = (id?: string) => (id ? getAuthor(id) : undefined)
     번호는 순위가 아니라 목록 번호입니다 — 이 덩어리는 언제나 최신순입니다.
     순위는 위쪽 「인기 글」 카드가 맡습니다 (§6-6).
   */
+  /* ⚠ 강조색에서 흐린 글자로 내렸습니다 (2026-12-08) — 여덟 줄이 다 파래서 강조가 안 됐습니다 */
   .num {
     font-size: 0.9375rem;
-    font-weight: 800;
-    color: var(--accent-text);
+    font-weight: 500;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
   }
 
   .ranks h3 {

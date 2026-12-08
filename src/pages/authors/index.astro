@@ -30,12 +30,15 @@ const counts = countByAuthor(await getPublishedPosts())
               initial={a.initial}
               color={a.color}
               src={a.avatar}
+              size={72}
             />
-            <div class="name" style={`color:${a.color}`}>
-              {a.name}
+            <div class="text">
+              <div class="name" style={`color:${a.color}`}>
+                {a.name}
+              </div>
+              <p class="bio">{a.bio}</p>
+              <p class="count">글 {counts.get(a.id) ?? 0}편</p>
             </div>
-            <p class="bio">{a.bio}</p>
-            <p class="count">글 {counts.get(a.id) ?? 0}편</p>
           </a>
         ))
       }
@@ -44,68 +47,73 @@ const counts = countByAuthor(await getPublishedPosts())
 </BaseLayout>
 
 <style>
+  /* 서비스 지면(/projects)과 같은 폭·같은 제목입니다 (2026-12-08). */
   .wrap {
-    max-width: 60rem;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
+    padding: 1.5rem 1.25rem 4rem;
   }
 
-  /*
-    ⚠ 제목이 강조색이었는데 2026-09-08 에 본문 색으로 내렸습니다. 강조색이
-      청록에서 파랑으로 바뀌면서, 이 줄만 파란 대문자로 떠서 다른 지면의
-      까만 제목들과 안 어울렸습니다.
-  */
+  @media (min-width: 900px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
   h1 {
-    margin-bottom: 2.5rem;
-    font-size: 1.125rem;
+    margin: 0 0 2rem;
+    font-size: 1.75rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-align: center;
+    letter-spacing: -0.02em;
     color: var(--text);
   }
 
   /*
-    칸을 고정 폭으로 채웁니다. 저자가 둘일 때는 왼쪽부터 두 칸만 차고,
-    늘어나면 다음 줄로 넘어갑니다 — 레퍼런스(the-edit)도 마지막 줄이
-    왼쪽 정렬로 남습니다.
+    ⚠ 2026-12-08 에 가운데 모인 큰 원 셋에서 가로 카드로 바꿨습니다.
+      저자가 셋뿐이라 원을 세로로 쌓으면 화면 가운데에 작게 모이고
+      아래가 통째로 비었습니다.
   */
   .grid {
     display: grid;
-    /* 140px 이면 375px 폰에서 두 칸이 들어갑니다. 160px 이면 한 칸이 되고,
-       저자 하나가 화면을 통째로 먹어서 스크롤이 길어집니다. */
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 2.5rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
   }
 
   .who {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--card);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.15s ease-out;
+  }
+
+  .who:hover {
+    background-color: var(--surface);
+  }
+
+  .text {
+    min-width: 0;
   }
 
   .name {
-    margin-top: 1rem;
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .who:hover .name {
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
 
   .bio {
-    margin: 0.5rem 0 0;
-    font-size: 0.8125rem;
+    margin: 0.375rem 0 0;
+    font-size: 0.875rem;
     line-height: 1.7;
     color: var(--text-dim);
   }
 
   .count {
-    margin: 0.4rem 0 0;
+    margin: 0.5rem 0 0;
     font-size: 0.75rem;
     color: var(--text-faint);
     font-variant-numeric: tabular-nums;
